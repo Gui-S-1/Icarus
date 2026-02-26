@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ICARUS - Contato</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800;900&family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Scroll Progress -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- Particle Canvas -->
+    <canvas id="particleCanvas"></canvas>
+
+    <!-- Navigation -->
+    <nav class="navbar scrolled" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <svg class="nav-star" viewBox="0 0 200 200" width="32" height="32">
+                    <polygon points="100,25 165,135 35,135" fill="none" stroke="#c0c0c0" stroke-width="3"/>
+                    <polygon points="100,175 35,65 165,65" fill="none" stroke="#c0c0c0" stroke-width="3"/>
+                </svg>
+                <span class="nav-logo-text">ICARUS</span>
+            </a>
+            <div class="nav-links" id="navLinks">
+                <a href="sobre.html" class="nav-link magnetic-btn" data-text="Sobre">Sobre</a>
+                <a href="servicos.html" class="nav-link magnetic-btn" data-text="Servicos">Servicos</a>
+                <a href="ia.html" class="nav-link magnetic-btn" data-text="IA">IA</a>
+                <a href="planos.html" class="nav-link magnetic-btn" data-text="Planos">Planos</a>
+                <a href="contato.html" class="nav-link magnetic-btn" data-text="Contato">Contato</a>
+            </div>
+            <a href="contato.html" class="nav-cta magnetic-btn">Orcamento</a>
+            <button class="nav-toggle" id="navToggle" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ===== CONTACT SECTION ===== -->
+    <div class="page-content">
+    <section class="contact" id="contact" style="padding-top: 40px;">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-tag reveal-element">FALE CONOSCO</span>
+                <h2 class="section-title reveal-element">
+                    Pronto para <span class="highlight-text">transformar</span> seu negocio?
+                </h2>
+                <p class="section-subtitle reveal-element">
+                    Entre em contato e receba uma proposta personalizada em ate 24 horas.
+                    Nosso time esta pronto para entender suas necessidades e oferecer a melhor solucao.
+                </p>
+            </div>
+
+            <div class="contact-grid">
+                <div class="contact-info reveal-element">
+                    <div class="contact-card">
+                        <div class="contact-card-icon">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#a0a0a0" stroke-width="1.5">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                                <polyline points="22,6 12,13 2,6"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h4>Email</h4>
+                            <p>contato@icarus.com.br</p>
+                        </div>
+                    </div>
+                    <div class="contact-card">
+                        <div class="contact-card-icon">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#a0a0a0" stroke-width="1.5">
+                                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h4>Telefone</h4>
+                            <p>+55 (62) 98493-0056</p>
+                        </div>
+                    </div>
+                    <div class="contact-card">
+                        <div class="contact-card-icon">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#a0a0a0" stroke-width="1.5">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                                <circle cx="12" cy="10" r="3"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h4>Localizacao</h4>
+                            <p>Sao Paulo, SP - Brasil</p>
+                        </div>
+                    </div>
+                </div>
+
+                <form class="contact-form reveal-element" id="contactForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name">Nome completo</label>
+                            <input type="text" id="name" name="name" placeholder="Seu nome" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" placeholder="seu@email.com" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="company">Empresa</label>
+                            <input type="text" id="company" name="company" placeholder="Nome da empresa">
+                        </div>
+                        <div class="form-group">
+                            <label for="size">Porte</label>
+                            <select id="size" name="size">
+                                <option value="">Selecione</option>
+                                <option value="mei">MEI / Startup</option>
+                                <option value="small">Pequeno Porte</option>
+                                <option value="medium">Medio Porte</option>
+                                <option value="large">Grande Porte</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="service">Servico de interesse</label>
+                        <select id="service" name="service">
+                            <option value="">Selecione o servico</option>
+                            <option value="software">Software Sob Medida</option>
+                            <option value="marketing">Marketing com IA</option>
+                            <option value="web">Sites & Aplicativos</option>
+                            <option value="consulting">Consultoria Estrategica</option>
+                            <option value="all">Quero saber de tudo</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Mensagem</label>
+                        <textarea id="message" name="message" rows="4" placeholder="Conte-nos sobre seu projeto..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary magnetic-btn" style="width: 100%;">
+                        <span>Enviar Mensagem</span>
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+                        </svg>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <svg viewBox="0 0 200 200" width="48" height="48">
+                            <polygon points="100,25 165,135 35,135" fill="none" stroke="#888888" stroke-width="2"/>
+                            <polygon points="100,175 35,65 165,65" fill="none" stroke="#888888" stroke-width="2"/>
+                        </svg>
+                        <span class="footer-logo-text">ICARUS</span>
+                    </div>
+                    <p class="footer-tagline">Strategic Solutions para empresas que ousam voar mais alto.</p>
+                </div>
+                <div class="footer-links-group">
+                    <div class="footer-col">
+                        <h4>Servicos</h4>
+                        <a href="servicos.html">Software Sob Medida</a>
+                        <a href="servicos.html">Marketing com IA</a>
+                        <a href="servicos.html">Sites & Aplicativos</a>
+                        <a href="servicos.html">Consultoria</a>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Empresa</h4>
+                        <a href="sobre.html">Sobre Nos</a>
+                        <a href="planos.html">Planos</a>
+                        <a href="contato.html">Contato</a>
+                        <a href="contato.html">Orcamento</a>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Legal</h4>
+                        <a href="#">Privacidade</a>
+                        <a href="#">Termos</a>
+                        <a href="#">Cookies</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>2026 ICARUS. Todos os direitos reservados.</span>
+                <div class="footer-socials">
+                    <a href="#" class="footer-social magnetic-btn" aria-label="LinkedIn">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+                            <rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="footer-social magnetic-btn" aria-label="Instagram">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <rect x="2" y="2" width="20" height="20" rx="5"/>
+                            <circle cx="12" cy="12" r="5"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="footer-social magnetic-btn" aria-label="GitHub">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

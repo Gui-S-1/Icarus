@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ICARUS - Planos</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800;900&family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Scroll Progress -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- Particle Canvas -->
+    <canvas id="particleCanvas"></canvas>
+
+    <!-- Navigation -->
+    <nav class="navbar scrolled" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <svg class="nav-star" viewBox="0 0 200 200" width="32" height="32">
+                    <polygon points="100,25 165,135 35,135" fill="none" stroke="#c0c0c0" stroke-width="3"/>
+                    <polygon points="100,175 35,65 165,65" fill="none" stroke="#c0c0c0" stroke-width="3"/>
+                </svg>
+                <span class="nav-logo-text">ICARUS</span>
+            </a>
+            <div class="nav-links" id="navLinks">
+                <a href="sobre.html" class="nav-link magnetic-btn" data-text="Sobre">Sobre</a>
+                <a href="servicos.html" class="nav-link magnetic-btn" data-text="Servicos">Servicos</a>
+                <a href="ia.html" class="nav-link magnetic-btn" data-text="IA">IA</a>
+                <a href="planos.html" class="nav-link magnetic-btn" data-text="Planos">Planos</a>
+                <a href="contato.html" class="nav-link magnetic-btn" data-text="Contato">Contato</a>
+            </div>
+            <a href="contato.html" class="nav-cta magnetic-btn">Orcamento</a>
+            <button class="nav-toggle" id="navToggle" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ===== PRICING SECTION ===== -->
+    <div class="page-content">
+    <section class="pricing" id="pricing" style="padding-top: 40px;">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-tag reveal-element">ATENDEMOS TODOS</span>
+                <h2 class="section-title reveal-element">
+                    De <span class="highlight-text">microempresas</span> a <span class="highlight-text">grandes corporacoes</span>
+                </h2>
+                <p class="section-subtitle reveal-element">
+                    Nao importa o tamanho do seu negocio. Temos solucoes sob medida para cada fase de crescimento.
+                    Solicite um orcamento personalizado e receba uma proposta feita para a sua realidade.
+                </p>
+            </div>
+
+            <div class="pricing-grid pricing-grid-4">
+                <!-- Micro -->
+                <div class="pricing-card tilt-card reveal-element" data-delay="0.1">
+                    <div class="pricing-card-inner">
+                        <div class="pricing-header">
+                            <div class="pricing-icon">
+                                <svg viewBox="0 0 64 64" width="44" height="44">
+                                    <rect x="20" y="24" width="24" height="24" rx="4" fill="none" stroke="#909090" stroke-width="1.5" class="svg-draw"/>
+                                    <circle cx="32" cy="18" r="6" fill="none" stroke="#909090" stroke-width="1.5" class="svg-draw"/>
+                                </svg>
+                            </div>
+                            <span class="pricing-tier">Microempresa</span>
+                            <h3 class="pricing-name">MEI / Startup</h3>
+                            <p class="pricing-desc">Ate 10 funcionarios. Solucoes ageis para quem esta comecando e precisa de presenca digital e ferramentas inteligentes.</p>
+                        </div>
+                        <div class="pricing-body">
+                            <ul class="pricing-features">
+                                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#888888" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Sites e landing pages</li>
+                                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#888888" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Identidade visual</li>
+                                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#888888" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Automacoes simples</li>
+                                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#888888" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Marketing basico com IA</li>
+                            </ul>
+                        </div>
+                        <div class="pricing-footer">
+                            <a href="contato.html" class="btn btn-pricing magnetic-btn">Solicitar Orcamento</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pequeno Porte -->
+                <div class="pricing-card tilt-card reveal-element" data-delay="0.2">
+                    <div class="pricing-card-inner">
+                        <div class="pricing-header">
+                            <div class="pricing-icon">
+                                <svg viewBox="0 0 64 64" width="44" height="44">
+                                    <rect x="16" y="20" width="32" height="28" rx="4" fill="none" stroke="#909090" stroke-width="1.5" class="svg-draw"/>
+                                    <path d="M24 36 L32 28 L40 36" fill="none" stroke="#909090" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="svg-draw"/>
+                                    <line x1="32" y1="28" x2="32" y2="42" stroke="#909090" stroke-width="1.5" stroke-linecap="round" class="svg-draw"/>
+                                </svg>
+                            </div>
+                            <span class="pricing-tier">Pequeno Porte</span>
+                            <h3 class="pricing-name">Pequena Empresa</h3>
+                            <p class="pricing-desc">10 a 50 funcionarios. Tecnologia para escalar operacoes, conquistar mercado e profissionalizar processos.</p>
+                        </div>
+                        <div class="pricing-body">
+                            <ul class="pricing-features">
+                                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#888888" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Sistemas web personalizados</li>
+                                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#888888" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Apps mobile</li>
+                                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#888888" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Campanhas com IA</li>
+                                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#888888" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Consultoria estrategica</li>
+                            </ul>
+                        </div>
+                        <div class="pricing-footer">
+                            <a href="contato.html" class="btn btn-pricing magnetic-btn">Solicitar Orcamento</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Medio Porte -->
+                <div class="pricing-card pricing-card-featured tilt-card reveal-element" data-delay="0.3">
+                    <div class="pricing-card-inner">
+                        <div class="pricing-header">
+                            <div class="pricing-icon">
+                                <svg viewBox="0 0 64 64" width="44" height="44">
+                                    <polygon points="32,8 40,24 58,24 44,36 48,52 32,42 16,52 20,36 6,24 24,24" fill="none" stroke="#c0c0c0" stroke-width="1.5" class="svg-draw"/>
+                                </svg>
+                            </div>
+                            <span class="pricing-tier">Medio Porte</span>
+                            <h3 class="pricing-name">Media Empresa</h3>
+                            <p class="pricing-desc">50 a 500 funcionarios. Ecosistemas digitais robustos, ERP, BI, marketing avancado e equipe dedicada.</p>
+                        </div>
+                        <div class="pricing-body">
+                            <ul class="pricing-features">
+                                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#a0a0a0" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> ERP e sistemas integrados</li>
+                                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#a0a0a0" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Marketing IA + comerciais</li>
+                                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#a0a0a0" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Business Intelligence</li>
+                                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#a0a0a0" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Suporte prioritario 24/7</li>
+                            </ul>
+                        </div>
+                        <div class="pricing-footer">
+                            <a href="contato.html" class="btn btn-primary magnetic-btn">Solicitar Orcamento</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Grande Porte -->
+                <div class="pricing-card tilt-card reveal-element" data-delay="0.4">
+                    <div class="pricing-card-inner">
+                        <div class="pricing-header">
+                            <div class="pricing-icon">
+                                <svg viewBox="0 0 64 64" width="44" height="44">
+                                    <path d="M32 6 L32 14 M32 50 L32 58 M6 32 L14 32 M50 32 L58 32" fill="none" stroke="#909090" stroke-width="1.5" stroke-linecap="round" class="svg-draw"/>
+                                    <circle cx="32" cy="32" r="18" fill="none" stroke="#909090" stroke-width="1.5" class="svg-draw"/>
+                                    <circle cx="32" cy="32" r="8" fill="none" stroke="#909090" stroke-width="1.5" class="svg-draw"/>
+                                </svg>
+                            </div>
+                            <span class="pricing-tier">Grande Porte</span>
+                            <h3 class="pricing-name">Corporacao</h3>
+                            <p class="pricing-desc">500+ funcionarios. Infraestrutura cloud, IA proprietaria, equipe full-time dedicada e SLA garantido.</p>
+                        </div>
+                        <div class="pricing-body">
+                            <ul class="pricing-features">
+                                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#888888" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Infraestrutura dedicada</li>
+                                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#888888" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> IA treinada exclusiva</li>
+                                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#888888" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Equipe dedicada full-time</li>
+                                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#888888" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> CTO as a Service</li>
+                            </ul>
+                        </div>
+                        <div class="pricing-footer">
+                            <a href="contato.html" class="btn btn-pricing magnetic-btn">Solicitar Orcamento</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <svg viewBox="0 0 200 200" width="48" height="48">
+                            <polygon points="100,25 165,135 35,135" fill="none" stroke="#888888" stroke-width="2"/>
+                            <polygon points="100,175 35,65 165,65" fill="none" stroke="#888888" stroke-width="2"/>
+                        </svg>
+                        <span class="footer-logo-text">ICARUS</span>
+                    </div>
+                    <p class="footer-tagline">Strategic Solutions para empresas que ousam voar mais alto.</p>
+                </div>
+                <div class="footer-links-group">
+                    <div class="footer-col">
+                        <h4>Servicos</h4>
+                        <a href="servicos.html">Software Sob Medida</a>
+                        <a href="servicos.html">Marketing com IA</a>
+                        <a href="servicos.html">Sites & Aplicativos</a>
+                        <a href="servicos.html">Consultoria</a>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Empresa</h4>
+                        <a href="sobre.html">Sobre Nos</a>
+                        <a href="planos.html">Planos</a>
+                        <a href="contato.html">Contato</a>
+                        <a href="contato.html">Orcamento</a>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Legal</h4>
+                        <a href="#">Privacidade</a>
+                        <a href="#">Termos</a>
+                        <a href="#">Cookies</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>2026 ICARUS. Todos os direitos reservados.</span>
+                <div class="footer-socials">
+                    <a href="#" class="footer-social magnetic-btn" aria-label="LinkedIn">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+                            <rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="footer-social magnetic-btn" aria-label="Instagram">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <rect x="2" y="2" width="20" height="20" rx="5"/>
+                            <circle cx="12" cy="12" r="5"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="footer-social magnetic-btn" aria-label="GitHub">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

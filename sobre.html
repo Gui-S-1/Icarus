@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ICARUS - Sobre Nos</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800;900&family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Scroll Progress -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- Particle Canvas -->
+    <canvas id="particleCanvas"></canvas>
+
+    <!-- Navigation -->
+    <nav class="navbar scrolled" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <svg class="nav-star" viewBox="0 0 200 200" width="32" height="32">
+                    <polygon points="100,25 165,135 35,135" fill="none" stroke="#c0c0c0" stroke-width="3"/>
+                    <polygon points="100,175 35,65 165,65" fill="none" stroke="#c0c0c0" stroke-width="3"/>
+                </svg>
+                <span class="nav-logo-text">ICARUS</span>
+            </a>
+            <div class="nav-links" id="navLinks">
+                <a href="sobre.html" class="nav-link magnetic-btn" data-text="Sobre">Sobre</a>
+                <a href="servicos.html" class="nav-link magnetic-btn" data-text="Servicos">Servicos</a>
+                <a href="ia.html" class="nav-link magnetic-btn" data-text="IA">IA</a>
+                <a href="planos.html" class="nav-link magnetic-btn" data-text="Planos">Planos</a>
+                <a href="contato.html" class="nav-link magnetic-btn" data-text="Contato">Contato</a>
+            </div>
+            <a href="contato.html" class="nav-cta magnetic-btn">Orcamento</a>
+            <button class="nav-toggle" id="navToggle" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ===== ABOUT SECTION ===== -->
+    <div class="page-content">
+    <section class="about" id="about" style="padding-top: 40px;">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-tag reveal-element">QUEM SOMOS</span>
+                <h2 class="section-title reveal-element">
+                    A empresa que <span class="highlight-text">decifra</span> os 
+                    <span class="highlight-text">desafios</span> do seu negocio
+                </h2>
+                <p class="section-subtitle reveal-element">
+                    Na mitologia, Icarus voou em direcao ao sol. Nos fazemos empresas voarem 
+                    em direcao ao sucesso -- com estrategia, tecnologia e inteligencia.
+                </p>
+            </div>
+
+            <div class="about-grid">
+                <div class="about-card tilt-card reveal-element" data-delay="0.1">
+                    <div class="about-card-icon">
+                        <svg viewBox="0 0 64 64" width="48" height="48">
+                            <defs>
+                                <linearGradient id="iconGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#d0d0d0"/>
+                                    <stop offset="100%" style="stop-color:#707070"/>
+                                </linearGradient>
+                            </defs>
+                            <circle cx="32" cy="32" r="28" fill="none" stroke="url(#iconGrad1)" stroke-width="1.5" class="svg-draw"/>
+                            <path d="M20 32 L28 40 L44 24" fill="none" stroke="url(#iconGrad1)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="svg-draw"/>
+                        </svg>
+                    </div>
+                    <h3 class="about-card-title">Diagnostico Preciso</h3>
+                    <p class="about-card-text">Analisamos cada aspecto do seu negocio para identificar gargalos, oportunidades e pontos de transformacao com metodologias proprietarias.</p>
+                </div>
+
+                <div class="about-card tilt-card reveal-element" data-delay="0.2">
+                    <div class="about-card-icon">
+                        <svg viewBox="0 0 64 64" width="48" height="48">
+                            <path d="M12 52 L12 20 L28 12 L28 44 L44 36 L44 52" fill="none" stroke="url(#iconGrad1)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="svg-draw"/>
+                            <circle cx="44" cy="20" r="8" fill="none" stroke="url(#iconGrad1)" stroke-width="1.5" class="svg-draw"/>
+                            <path d="M41 20 L43 22 L47 18" fill="none" stroke="url(#iconGrad1)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="svg-draw"/>
+                        </svg>
+                    </div>
+                    <h3 class="about-card-title">Estrategia Sob Medida</h3>
+                    <p class="about-card-text">Cada solucao e criada exclusivamente para a realidade da sua empresa. Nada generico, tudo estrategico e no ponto.</p>
+                </div>
+
+                <div class="about-card tilt-card reveal-element" data-delay="0.3">
+                    <div class="about-card-icon">
+                        <svg viewBox="0 0 64 64" width="48" height="48">
+                            <rect x="14" y="10" width="36" height="44" rx="4" fill="none" stroke="url(#iconGrad1)" stroke-width="1.5" class="svg-draw"/>
+                            <line x1="22" y1="22" x2="42" y2="22" stroke="url(#iconGrad1)" stroke-width="1.5" class="svg-draw"/>
+                            <line x1="22" y1="30" x2="38" y2="30" stroke="url(#iconGrad1)" stroke-width="1.5" class="svg-draw"/>
+                            <line x1="22" y1="38" x2="34" y2="38" stroke="url(#iconGrad1)" stroke-width="1.5" class="svg-draw"/>
+                            <circle cx="44" cy="44" r="12" fill="none" stroke="url(#iconGrad1)" stroke-width="1.5" class="svg-draw"/>
+                            <path d="M40 44 L44 48 L50 40" fill="none" stroke="url(#iconGrad1)" stroke-width="1.5" stroke-linecap="round" class="svg-draw"/>
+                        </svg>
+                    </div>
+                    <h3 class="about-card-title">Execucao Implacavel</h3>
+                    <p class="about-card-text">Da concepcao ao deploy, nossa equipe multidisciplinar entrega resultados mensuaveis com prazos rigorosos e qualidade impecavel.</p>
+                </div>
+
+                <div class="about-card tilt-card reveal-element" data-delay="0.4">
+                    <div class="about-card-icon">
+                        <svg viewBox="0 0 64 64" width="48" height="48">
+                            <path d="M32 8 L32 16 M32 48 L32 56 M8 32 L16 32 M48 32 L56 32" fill="none" stroke="url(#iconGrad1)" stroke-width="1.5" stroke-linecap="round" class="svg-draw"/>
+                            <circle cx="32" cy="32" r="16" fill="none" stroke="url(#iconGrad1)" stroke-width="1.5" class="svg-draw"/>
+                            <circle cx="32" cy="32" r="6" fill="none" stroke="url(#iconGrad1)" stroke-width="1.5" class="svg-draw"/>
+                            <path d="M14 14 L22 22 M42 42 L50 50 M50 14 L42 22 M22 42 L14 50" fill="none" stroke="url(#iconGrad1)" stroke-width="1" stroke-linecap="round" class="svg-draw" stroke-dasharray="2 4"/>
+                        </svg>
+                    </div>
+                    <h3 class="about-card-title">Suporte Continuo</h3>
+                    <p class="about-card-text">Nao desaparecemos apos a entrega. Monitoramento, otimizacao e evolucao constante para manter sua empresa sempre a frente.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <svg viewBox="0 0 200 200" width="48" height="48">
+                            <polygon points="100,25 165,135 35,135" fill="none" stroke="#888888" stroke-width="2"/>
+                            <polygon points="100,175 35,65 165,65" fill="none" stroke="#888888" stroke-width="2"/>
+                        </svg>
+                        <span class="footer-logo-text">ICARUS</span>
+                    </div>
+                    <p class="footer-tagline">Strategic Solutions para empresas que ousam voar mais alto.</p>
+                </div>
+                <div class="footer-links-group">
+                    <div class="footer-col">
+                        <h4>Servicos</h4>
+                        <a href="servicos.html">Software Sob Medida</a>
+                        <a href="servicos.html">Marketing com IA</a>
+                        <a href="servicos.html">Sites & Aplicativos</a>
+                        <a href="servicos.html">Consultoria</a>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Empresa</h4>
+                        <a href="sobre.html">Sobre Nos</a>
+                        <a href="planos.html">Planos</a>
+                        <a href="contato.html">Contato</a>
+                        <a href="contato.html">Orcamento</a>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Legal</h4>
+                        <a href="#">Privacidade</a>
+                        <a href="#">Termos</a>
+                        <a href="#">Cookies</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>2026 ICARUS. Todos os direitos reservados.</span>
+                <div class="footer-socials">
+                    <a href="#" class="footer-social magnetic-btn" aria-label="LinkedIn">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+                            <rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="footer-social magnetic-btn" aria-label="Instagram">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <rect x="2" y="2" width="20" height="20" rx="5"/>
+                            <circle cx="12" cy="12" r="5"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="footer-social magnetic-btn" aria-label="GitHub">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

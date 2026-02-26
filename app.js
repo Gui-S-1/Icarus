@@ -6,27 +6,32 @@
     // ===== LOADING SCREEN =====
     const loadingScreen = document.getElementById('loadingScreen');
     const loaderBarFill = document.getElementById('loaderBarFill');
-    let loadProgress = 0;
     
-    const loadInterval = setInterval(() => {
-        loadProgress += Math.random() * 15 + 5;
-        if (loadProgress >= 100) {
-            loadProgress = 100;
-            clearInterval(loadInterval);
-            setTimeout(() => {
-                loadingScreen.classList.add('loaded');
-                document.body.style.overflow = '';
-                initAllEffects();
-            }, 400);
-        }
-        loaderBarFill.style.width = loadProgress + '%';
-    }, 150);
+    if (loadingScreen && loaderBarFill) {
+        let loadProgress = 0;
+        
+        const loadInterval = setInterval(() => {
+            loadProgress += Math.random() * 15 + 5;
+            if (loadProgress >= 100) {
+                loadProgress = 100;
+                clearInterval(loadInterval);
+                setTimeout(() => {
+                    loadingScreen.classList.add('loaded');
+                    document.body.style.overflow = '';
+                    initAllEffects();
+                }, 400);
+            }
+            loaderBarFill.style.width = loadProgress + '%';
+        }, 150);
 
-    document.body.style.overflow = 'hidden';
+        document.body.style.overflow = 'hidden';
+    } else {
+        // Subpages without loading screen - init immediately
+        initAllEffects();
+    }
 
     // ===== INIT ALL EFFECTS =====
     function initAllEffects() {
-        initCustomCursor();
         initParticles();
         initNavbar();
         initScrollProgress();
@@ -40,57 +45,6 @@
         initSmoothScroll();
         initParallaxOrbs();
         initHeroStarInteraction();
-    }
-
-    // ===== CUSTOM CURSOR =====
-    function initCustomCursor() {
-        const dot = document.getElementById('cursorDot');
-        const ring = document.getElementById('cursorRing');
-        
-        if (!dot || !ring) return;
-        if (window.innerWidth <= 768) return;
-
-        let mouseX = 0, mouseY = 0;
-        let dotX = 0, dotY = 0;
-        let ringX = 0, ringY = 0;
-
-        document.addEventListener('mousemove', (e) => {
-            mouseX = e.clientX;
-            mouseY = e.clientY;
-        });
-
-        // Hover detection
-        const hoverTargets = 'a, button, input, select, textarea, .tilt-card, .magnetic-btn, .video-play-btn';
-        
-        document.addEventListener('mouseover', (e) => {
-            if (e.target.closest(hoverTargets)) {
-                dot.classList.add('hovering');
-                ring.classList.add('hovering');
-            }
-        });
-
-        document.addEventListener('mouseout', (e) => {
-            if (e.target.closest(hoverTargets)) {
-                dot.classList.remove('hovering');
-                ring.classList.remove('hovering');
-            }
-        });
-
-        function animateCursor() {
-            dotX += (mouseX - dotX) * 0.35;
-            dotY += (mouseY - dotY) * 0.35;
-            ringX += (mouseX - ringX) * 0.18;
-            ringY += (mouseY - ringY) * 0.18;
-
-            dot.style.left = dotX + 'px';
-            dot.style.top = dotY + 'px';
-            ring.style.left = ringX + 'px';
-            ring.style.top = ringY + 'px';
-
-            requestAnimationFrame(animateCursor);
-        }
-
-        animateCursor();
     }
 
     // ===== PARTICLE SYSTEM =====
@@ -160,7 +114,7 @@
             draw() {
                 ctx.beginPath();
                 ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-                ctx.fillStyle = `rgba(180, 180, 240, ${this.opacity})`;
+                ctx.fillStyle = `rgba(200, 200, 200, ${this.opacity})`;
                 ctx.fill();
             }
         }
@@ -181,7 +135,7 @@
                         ctx.beginPath();
                         ctx.moveTo(particles[i].x, particles[i].y);
                         ctx.lineTo(particles[j].x, particles[j].y);
-                        ctx.strokeStyle = `rgba(180, 180, 240, ${opacity})`;
+                        ctx.strokeStyle = `rgba(200, 200, 200, ${opacity})`;
                         ctx.lineWidth = 0.5;
                         ctx.stroke();
                     }
@@ -209,9 +163,10 @@
         const navbar = document.getElementById('navbar');
         const navToggle = document.getElementById('navToggle');
         const navLinks = document.getElementById('navLinks');
+        const isSubpage = !document.getElementById('loadingScreen');
 
         window.addEventListener('scroll', () => {
-            if (window.scrollY > 80) {
+            if (isSubpage || window.scrollY > 80) {
                 navbar.classList.add('scrolled');
             } else {
                 navbar.classList.remove('scrolled');
@@ -524,7 +479,7 @@
                 rotateY(${x * 15}deg)
                 scale(1.05)
             `;
-            starSvg.style.filter = `drop-shadow(0 0 ${40 + Math.abs(x * 20)}px rgba(180,180,240,${0.15 + Math.abs(x * 0.1)}))`;
+            starSvg.style.filter = `drop-shadow(0 0 ${40 + Math.abs(x * 20)}px rgba(255,255,255,${0.08 + Math.abs(x * 0.05)}))`;
         });
 
         starContainer.addEventListener('mouseleave', () => {

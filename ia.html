@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ICARUS - Inteligencia Artificial</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800;900&family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Scroll Progress -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- Particle Canvas -->
+    <canvas id="particleCanvas"></canvas>
+
+    <!-- Navigation -->
+    <nav class="navbar scrolled" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <svg class="nav-star" viewBox="0 0 200 200" width="32" height="32">
+                    <polygon points="100,25 165,135 35,135" fill="none" stroke="#c0c0c0" stroke-width="3"/>
+                    <polygon points="100,175 35,65 165,65" fill="none" stroke="#c0c0c0" stroke-width="3"/>
+                </svg>
+                <span class="nav-logo-text">ICARUS</span>
+            </a>
+            <div class="nav-links" id="navLinks">
+                <a href="sobre.html" class="nav-link magnetic-btn" data-text="Sobre">Sobre</a>
+                <a href="servicos.html" class="nav-link magnetic-btn" data-text="Servicos">Servicos</a>
+                <a href="ia.html" class="nav-link magnetic-btn" data-text="IA">IA</a>
+                <a href="planos.html" class="nav-link magnetic-btn" data-text="Planos">Planos</a>
+                <a href="contato.html" class="nav-link magnetic-btn" data-text="Contato">Contato</a>
+            </div>
+            <a href="contato.html" class="nav-cta magnetic-btn">Orcamento</a>
+            <button class="nav-toggle" id="navToggle" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ===== AI SHOWCASE SECTION ===== -->
+    <div class="page-content">
+    <section class="ai-showcase" id="ai-showcase" style="padding-top: 40px;">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-tag reveal-element">TECNOLOGIA</span>
+                <h2 class="section-title reveal-element">
+                    O poder da <span class="highlight-text">Inteligencia Artificial</span> ao seu alcance
+                </h2>
+                <p class="section-subtitle reveal-element">
+                    Criamos comerciais cinematograficos gerados inteiramente por IA. 
+                    Cenas de acao, narrativas emocionantes, personagens realistas -- tudo sem cameras, 
+                    sem atores, sem limites.
+                </p>
+            </div>
+
+            <div class="ai-video-showcase reveal-element">
+                <div class="video-container">
+                    <div class="video-frame">
+                        <iframe 
+                            width="100%" 
+                            height="100%" 
+                            src="https://www.youtube.com/embed/0e3GPea1Tyg?rel=0&modestbranding=1&color=white" 
+                            title="AI Generated Film - Referencia de Videos IA" 
+                            frameborder="0" 
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                            allowfullscreen
+                            style="aspect-ratio:16/9; border-radius: 16px;"
+                        ></iframe>
+                    </div>
+                </div>
+                <p class="ai-video-caption reveal-element" style="text-align:center; color: var(--text-muted); font-size: 13px; margin-top: 16px; font-style: italic;">Referencia: filme gerado inteiramente por inteligencia artificial -- e isso que fazemos para sua marca.</p>
+            </div>
+
+            <div class="ai-features-grid">
+                <div class="ai-feature tilt-card reveal-element" data-delay="0.1">
+                    <div class="ai-feature-icon">
+                        <svg viewBox="0 0 48 48" width="36" height="36">
+                            <path d="M24 4 L28 16 L40 16 L30 24 L34 36 L24 28 L14 36 L18 24 L8 16 L20 16Z" fill="none" stroke="#a0a0a0" stroke-width="1.5" stroke-linejoin="round" class="svg-draw"/>
+                        </svg>
+                    </div>
+                    <h4>Geracao de Video</h4>
+                    <p>Criacao de cenas complexas com personagens, iluminacao e narrativa controlados por IA</p>
+                </div>
+                <div class="ai-feature tilt-card reveal-element" data-delay="0.2">
+                    <div class="ai-feature-icon">
+                        <svg viewBox="0 0 48 48" width="36" height="36">
+                            <rect x="6" y="10" width="36" height="28" rx="4" fill="none" stroke="#a0a0a0" stroke-width="1.5" class="svg-draw"/>
+                            <path d="M6 18 L24 28 L42 18" fill="none" stroke="#a0a0a0" stroke-width="1.5" class="svg-draw"/>
+                        </svg>
+                    </div>
+                    <h4>Copywriting IA</h4>
+                    <p>Textos persuasivos, emails e campanhas escritos por algoritmos treinados em conversao</p>
+                </div>
+                <div class="ai-feature tilt-card reveal-element" data-delay="0.3">
+                    <div class="ai-feature-icon">
+                        <svg viewBox="0 0 48 48" width="36" height="36">
+                            <circle cx="24" cy="20" r="10" fill="none" stroke="#a0a0a0" stroke-width="1.5" class="svg-draw"/>
+                            <path d="M14 40 C14 32 34 32 34 40" fill="none" stroke="#a0a0a0" stroke-width="1.5" class="svg-draw"/>
+                            <circle cx="36" cy="14" r="6" fill="none" stroke="#a0a0a0" stroke-width="1.5" class="svg-draw"/>
+                            <path d="M33 14 L35 16 L39 12" fill="none" stroke="#a0a0a0" stroke-width="1.5" stroke-linecap="round" class="svg-draw"/>
+                        </svg>
+                    </div>
+                    <h4>Personas Digitais</h4>
+                    <p>Avatares e influenciadores virtuais criados por IA para representar sua marca</p>
+                </div>
+                <div class="ai-feature tilt-card reveal-element" data-delay="0.4">
+                    <div class="ai-feature-icon">
+                        <svg viewBox="0 0 48 48" width="36" height="36">
+                            <path d="M8 36 L16 24 L24 30 L32 14 L40 20" fill="none" stroke="#a0a0a0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="svg-draw"/>
+                            <circle cx="8" cy="36" r="2" fill="#a0a0a0"/>
+                            <circle cx="16" cy="24" r="2" fill="#a0a0a0"/>
+                            <circle cx="24" cy="30" r="2" fill="#a0a0a0"/>
+                            <circle cx="32" cy="14" r="2" fill="#a0a0a0"/>
+                            <circle cx="40" cy="20" r="2" fill="#a0a0a0"/>
+                        </svg>
+                    </div>
+                    <h4>Analytics Preditivo</h4>
+                    <p>Modelos de IA que preveem tendencias e otimizam investimentos em marketing em tempo real</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <svg viewBox="0 0 200 200" width="48" height="48">
+                            <polygon points="100,25 165,135 35,135" fill="none" stroke="#888888" stroke-width="2"/>
+                            <polygon points="100,175 35,65 165,65" fill="none" stroke="#888888" stroke-width="2"/>
+                        </svg>
+                        <span class="footer-logo-text">ICARUS</span>
+                    </div>
+                    <p class="footer-tagline">Strategic Solutions para empresas que ousam voar mais alto.</p>
+                </div>
+                <div class="footer-links-group">
+                    <div class="footer-col">
+                        <h4>Servicos</h4>
+                        <a href="servicos.html">Software Sob Medida</a>
+                        <a href="servicos.html">Marketing com IA</a>
+                        <a href="servicos.html">Sites & Aplicativos</a>
+                        <a href="servicos.html">Consultoria</a>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Empresa</h4>
+                        <a href="sobre.html">Sobre Nos</a>
+                        <a href="planos.html">Planos</a>
+                        <a href="contato.html">Contato</a>
+                        <a href="contato.html">Orcamento</a>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Legal</h4>
+                        <a href="#">Privacidade</a>
+                        <a href="#">Termos</a>
+                        <a href="#">Cookies</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>2026 ICARUS. Todos os direitos reservados.</span>
+                <div class="footer-socials">
+                    <a href="#" class="footer-social magnetic-btn" aria-label="LinkedIn">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+                            <rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="footer-social magnetic-btn" aria-label="Instagram">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <rect x="2" y="2" width="20" height="20" rx="5"/>
+                            <circle cx="12" cy="12" r="5"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="footer-social magnetic-btn" aria-label="GitHub">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
