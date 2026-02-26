@@ -76,51 +76,16 @@
             }
         });
 
-        // Trail effect
-        const trailContainer = document.getElementById('cursorTrail');
-        const trailDots = [];
-        const TRAIL_COUNT = 8;
-
-        for (let i = 0; i < TRAIL_COUNT; i++) {
-            const trailDot = document.createElement('div');
-            trailDot.style.cssText = `
-                position: fixed;
-                width: ${3 - (i * 0.3)}px;
-                height: ${3 - (i * 0.3)}px;
-                background: rgba(200, 200, 240, ${0.15 - (i * 0.015)});
-                border-radius: 50%;
-                pointer-events: none;
-                z-index: 99996;
-                transform: translate(-50%, -50%);
-            `;
-            trailContainer.appendChild(trailDot);
-            trailDots.push({ el: trailDot, x: 0, y: 0 });
-        }
-
         function animateCursor() {
-            // Smooth follow
-            dotX += (mouseX - dotX) * 0.25;
-            dotY += (mouseY - dotY) * 0.25;
-            ringX += (mouseX - ringX) * 0.12;
-            ringY += (mouseY - ringY) * 0.12;
+            dotX += (mouseX - dotX) * 0.35;
+            dotY += (mouseY - dotY) * 0.35;
+            ringX += (mouseX - ringX) * 0.18;
+            ringY += (mouseY - ringY) * 0.18;
 
             dot.style.left = dotX + 'px';
             dot.style.top = dotY + 'px';
             ring.style.left = ringX + 'px';
             ring.style.top = ringY + 'px';
-
-            // Trail
-            for (let i = trailDots.length - 1; i > 0; i--) {
-                trailDots[i].x = trailDots[i - 1].x;
-                trailDots[i].y = trailDots[i - 1].y;
-            }
-            trailDots[0].x = dotX;
-            trailDots[0].y = dotY;
-
-            trailDots.forEach((td) => {
-                td.el.style.left = td.x + 'px';
-                td.el.style.top = td.y + 'px';
-            });
 
             requestAnimationFrame(animateCursor);
         }
@@ -136,7 +101,7 @@
         
         let width, height;
         const particles = [];
-        const PARTICLE_COUNT = 80;
+        const PARTICLE_COUNT = 25;
         let mouseX = -1000, mouseY = -1000;
 
         function resize() {
@@ -209,10 +174,10 @@
                 for (let j = i + 1; j < particles.length; j++) {
                     const dx = particles[i].x - particles[j].x;
                     const dy = particles[i].y - particles[j].y;
-                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    const distSq = dx * dx + dy * dy;
 
-                    if (dist < 120) {
-                        const opacity = (1 - dist / 120) * 0.08;
+                    if (distSq < 14400) {
+                        const opacity = (1 - Math.sqrt(distSq) / 120) * 0.06;
                         ctx.beginPath();
                         ctx.moveTo(particles[i].x, particles[i].y);
                         ctx.lineTo(particles[j].x, particles[j].y);
@@ -361,43 +326,25 @@
 
         const words = ['solucoes', 'estrategia', 'inovacao', 'resultados', 'sucesso', 'futuro'];
         let currentIndex = 0;
-        const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*';
+        let isAnimating = false;
 
-        function scrambleText(element, newText, duration) {
-            const oldText = element.textContent;
-            const maxLen = Math.max(oldText.length, newText.length);
-            let frame = 0;
-            const totalFrames = duration / 16;
-            
-            const interval = setInterval(() => {
-                frame++;
-                let output = '';
-                
-                for (let i = 0; i < maxLen; i++) {
-                    const progress = frame / totalFrames;
-                    const charProgress = progress * maxLen;
-                    
-                    if (i < charProgress - 2) {
-                        output += newText[i] || '';
-                    } else if (i < charProgress + 2) {
-                        output += chars[Math.floor(Math.random() * chars.length)];
-                    } else {
-                        output += oldText[i] || '';
-                    }
-                }
-                
-                element.textContent = output;
-                
-                if (frame >= totalFrames) {
-                    clearInterval(interval);
-                    element.textContent = newText;
-                }
-            }, 16);
+        function fadeSwap(element, newText) {
+            if (isAnimating) return;
+            isAnimating = true;
+            element.style.transition = 'opacity 0.4s ease, filter 0.4s ease';
+            element.style.opacity = '0';
+            element.style.filter = 'blur(6px)';
+            setTimeout(() => {
+                element.textContent = newText;
+                element.style.opacity = '1';
+                element.style.filter = 'blur(0px)';
+                setTimeout(() => { isAnimating = false; }, 400);
+            }, 400);
         }
 
         setInterval(() => {
             currentIndex = (currentIndex + 1) % words.length;
-            scrambleText(morphEl, words[currentIndex], 800);
+            fadeSwap(morphEl, words[currentIndex]);
         }, 3000);
     }
 
@@ -540,28 +487,23 @@
 
     // ===== PARALLAX ORBS =====
     function initParallaxOrbs() {
+        // Lightweight scroll-only parallax, no mousemove
         const orbs = document.querySelectorAll('.hero-gradient-orb');
+        let ticking = false;
         
         window.addEventListener('scroll', () => {
-            const scrollY = window.scrollY;
-            orbs.forEach((orb, i) => {
-                const speed = (i + 1) * 0.15;
-                orb.style.transform = `translateY(${scrollY * speed}px)`;
-            });
-        });
-
-        // Mouse parallax
-        if (window.innerWidth > 768) {
-            document.addEventListener('mousemove', (e) => {
-                const mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
-                const mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
-                
-                orbs.forEach((orb, i) => {
-                    const speed = (i + 1) * 8;
-                    orb.style.transform = `translate(${mouseX * speed}px, ${mouseY * speed}px)`;
+            if (!ticking) {
+                requestAnimationFrame(() => {
+                    const scrollY = window.scrollY;
+                    orbs.forEach((orb, i) => {
+                        const speed = (i + 1) * 0.1;
+                        orb.style.transform = `translateY(${scrollY * speed}px)`;
+                    });
+                    ticking = false;
                 });
-            });
-        }
+                ticking = true;
+            }
+        });
     }
 
     // ===== HERO STAR INTERACTION =====
